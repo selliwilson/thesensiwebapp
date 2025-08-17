@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ g.user.name or g.user.email }}</p>
+<p>
+  <a class="btn btn-outline-primary" href="{{ url_for('home') }}">Shop</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('booking') }}">Book Service</a>
+  <a class="btn btn-outline-success" href="{{ url_for('subscribe') }}">Subscriptions</a>
+</p>
+
+<h4>Your Orders</h4>
+{% if orders %}
+  <ul class="list-group mb-3">
+    {% for o in orders %}
+      <li class="list-group-item">
+        #{{ o.id }} — {{ o.status }} — GHS {{ "%.2f"|format(o.total) }} <small class="text-muted">{{ o.created_at }}</small>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No orders yet.</p>
+{% endif %}
+
+<h4>Your Bookings</h4>
+{% if bookings %}
+  <ul class="list-group">
+    {% for b in bookings %}
+      <li class="list-group-item">
+        #{{ b.id }} — {{ b.service }} on {{ b.date }} {{ b.time }} — {{ b.status }}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No bookings yet.</p>
+{% endif %}
+
+{% if subscribed_until %}
+  <p class="mt-3 text-success">Active subscription until: {{ subscribed_until.date() }}</p>
+{% endif %}
+{% endblock %}

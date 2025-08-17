@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+{% for cat, prods in categories.items() %}
+  <h4 class="mt-3">{{ cat }}</h4>
+  <div class="row">
+  {% for p in prods %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text">{{ p.description or "Great choice from Sensi." }}</p>
+          <p class="card-text"><strong>GHS {{ "%.2f"|format(p.price) }}</strong></p>
+          <form method="post" action="{{ url_for('cart_add', pid=p.id) }}">
+            <input type="number" name="qty" value="1" min="1" class="form-control mb-2"/>
+            <button class="btn btn-primary">Add to cart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% endfor %}
+
+<hr>
+<h2>Book a Service</h2>
+<p>Need help with installation, repairs, networking, or consultation?</p>
+<a href="{{ url_for('booking') }}" class="btn btn-outline-secondary">Book now</a>
+{% endblock %}

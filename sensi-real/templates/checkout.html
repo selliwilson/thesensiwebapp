@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+{% if cart %}
+  <ul class="list-group mb-3">
+    {% for i in cart %}
+      <li class="list-group-item">{{ i.qty }} × {{ i.name }} — GHS {{ "%.2f"|format(i.price * i.qty) }}</li>
+    {% endfor %}
+  </ul>
+  <p class="fw-bold">Total: GHS {{ "%.2f"|format(total) }}</p>
+  <form method="post">
+    <button class="btn btn-primary">Place Order (Mock Payment)</button>
+  </form>
+{% else %}
+  <p>No items to checkout. <a href="{{ url_for('home') }}">Go to catalog</a></p>
+{% endif %}
+{% endblock %}
